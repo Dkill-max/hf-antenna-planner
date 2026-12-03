@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HF Propagation</title>
+<meta name="description" content="Live HF propagation widget from the W4NEM HF Antenna Planner.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="widget.css">
+</head>
+<body>
+<article class="w" aria-labelledby="w-title">
+  <header class="w-head">
+    <svg class="w-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9v19M3 28h26" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><path d="M5 20 16 8l11 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><rect x="13" y="5" width="6" height="5" rx="1.2" fill="currentColor"/><circle cx="5" cy="20" r="1.8" fill="currentColor"/><circle cx="27" cy="20" r="1.8" fill="currentColor"/></svg>
+    <h1 id="w-title">HF Propagation</h1>
+    <span id="w-time" class="w-time"></span>
+  </header>
+
+  <p id="w-headline" class="w-headline" aria-live="polite">Loading the latest solar data…</p>
+
+  <dl id="w-stats" class="w-stats"></dl>
+
+  <section id="w-outlook-box" class="w-outlook" aria-label="Band outlook">
+    <table>
+      <thead><tr><th scope="col">Bands</th><th scope="col" id="w-day">Day</th><th scope="col" id="w-night">Night</th></tr></thead>
+      <tbody id="w-outlook"></tbody>
+    </table>
+  </section>
+
+  <footer class="w-foot">
+    <a href="./" target="_blank" rel="noopener">HF Antenna Planner by W4NEM</a>
+    <span>Data: NOAA SWPC</span>
+  </footer>
+</article>
+
+<script src="data.js"></script>
+<script src="prop.js"></script>
+<script src="widget.js"></script>
+</body>
+</html>

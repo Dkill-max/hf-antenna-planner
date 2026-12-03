@@ -103,7 +103,20 @@ const Prop = (() => {
     return { data: out, fresh: any };
   }
 
-  return { fetchAll, readCache, bandOutlook, geomag, xrayClass, MAPS, REFRESH_MS,
+  // One-line summary and overall level (Good / Fair / Poor). Shared by the app and the widget.
+  function headline(d) {
+    const sfi = d.flux ? d.flux.sfi : null, kp = d.kp ? d.kp.kp : 0, x = d.xray ? d.xray.flux : 0;
+    if (x >= 1e-4) return ["Radio blackout from an X-class flare: daytime HF is badly affected", "Poor"];
+    if (x >= 1e-5) return ["M-class flare: daytime 80 and 40 m may fade out for a while", "Fair"];
+    if (kp >= 5) return ["Geomagnetic storm: expect poor HF, worst at night and on the high bands", "Poor"];
+    if (kp >= 4) return ["Active geomagnetic field: some degradation, mostly on night paths", "Fair"];
+    if (sfi === null) return ["Solar flux unavailable", "Fair"];
+    if (sfi >= 120) return ["Quiet with strong solar flux: good HF conditions", "Good"];
+    if (sfi >= 90) return ["Quiet: normal HF conditions", "Good"];
+    return ["Quiet, but low solar flux: the higher bands will be weak", "Fair"];
+  }
+
+  return { fetchAll, readCache, bandOutlook, geomag, xrayClass, headline, MAPS, REFRESH_MS,
     _parse: { parseFlux, parseKp, parseSsn, parseXray } };
 })();
 

@@ -1,7 +1,7 @@
 // HF Antenna Planner — UI
 "use strict";
 
-const APP_VERSION = "1.2.1";
+const APP_VERSION = "1.3.0";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const n0 = (x) => Math.round(x).toLocaleString("en-US");
@@ -367,24 +367,12 @@ function ago(ms) {
 }
 const clock = (t) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
-function propHeadline(d) {
-  const sfi = d.flux ? d.flux.sfi : null, kp = d.kp ? d.kp.kp : 0, x = d.xray ? d.xray.flux : 0;
-  if (x >= 1e-4) return ["Radio blackout from an X-class flare: daytime HF is badly affected", "Poor"];
-  if (x >= 1e-5) return ["M-class flare: daytime 80 and 40 m may fade out for a while", "Fair"];
-  if (kp >= 5) return ["Geomagnetic storm: expect poor HF, worst at night and on the high bands", "Poor"];
-  if (kp >= 4) return ["Active geomagnetic field: some degradation, mostly on night paths", "Fair"];
-  if (sfi === null) return ["Solar flux unavailable", "Fair"];
-  if (sfi >= 120) return ["Quiet with strong solar flux: good HF conditions", "Good"];
-  if (sfi >= 90) return ["Quiet: normal HF conditions", "Good"];
-  return ["Quiet, but low solar flux: the higher bands will be weak", "Fair"];
-}
-
 function renderProp(d, { offline } = {}) {
   if (!d || !d.fetched) {
     $("prop-headline").textContent = offline ? "No propagation data yet. Connect to the internet and tap Refresh now." : "Loading the latest solar data…";
     $("prop-stats").innerHTML = ""; $("prop-outlook").innerHTML = ""; return;
   }
-  const [text, level] = propHeadline(d);
+  const [text, level] = Prop.headline(d);
   $("prop-headline").textContent = text; $("prop-headline").dataset.level = level;
 
   const g = d.kp ? Prop.geomag(d.kp.kp) : null;

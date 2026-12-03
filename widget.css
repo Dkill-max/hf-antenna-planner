@@ -1,0 +1,101 @@
+@font-face { font-family: "Barlow"; src: url("fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("fonts/barlow-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --surface: #ffffff; --ink: #142331; --muted: #526273; --line: #d3dbe3;
+  --navy: #17324d; --on-navy: #ffffff; --amber: #ffb13d;
+  --good: #1d7a47; --good-bg: #ddf2e5;
+  --ok: #855600;   --ok-bg: #fcefd2;
+  --poor: #a4271c; --poor-bg: #fbe1de;
+  --link: #1b6fd1;
+  --font: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-cond: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  --surface: #142334; --ink: #e3eaf1; --muted: #9aaaba; --line: #26384c;
+  --navy: #0a1622; --amber: #f2a230;
+  --good: #7fd3a2; --good-bg: #143826;
+  --ok: #f2c46b;   --ok-bg: #3a2c0e;
+  --poor: #f49a90; --poor-bg: #3e1814;
+  --link: #7ab8ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --surface: #142334; --ink: #e3eaf1; --muted: #9aaaba; --line: #26384c;
+    --navy: #0a1622; --amber: #f2a230;
+    --good: #7fd3a2; --good-bg: #143826;
+    --ok: #f2c46b;   --ok-bg: #3a2c0e;
+    --poor: #f49a90; --poor-bg: #3e1814;
+    --link: #7ab8ff;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; }
+body { color: var(--ink); font: 400 14px/1.4 var(--font); }
+
+.w {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 240px;
+}
+.w-head {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--navy); color: var(--on-navy);
+  padding: 8px 12px;
+}
+.w-mark { width: 20px; height: 20px; color: var(--amber); flex: none; }
+.w-head h1 { margin: 0; font: 700 18px/1.1 var(--font-cond); letter-spacing: .01em; flex: 1; }
+.w-time { font-size: 12px; opacity: .8; white-space: nowrap; }
+
+.w-headline {
+  margin: 10px 12px 10px;
+  padding-left: 9px; border-left: 4px solid var(--line);
+  font: 700 16px/1.25 var(--font-cond);
+}
+.w-headline[data-level="Good"] { border-left-color: var(--good); }
+.w-headline[data-level="Fair"] { border-left-color: var(--ok); }
+.w-headline[data-level="Poor"] { border-left-color: var(--poor); }
+
+.w-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; margin: 0 12px 10px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+}
+.w-stats > div { background: var(--surface); padding: 6px 8px; min-width: 0; }
+.w-stats dt { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-stats dd { margin: 0; font: 700 21px/1.1 var(--font-cond); font-variant-numeric: tabular-nums; }
+.w-stats dd small { display: block; font: 400 11px/1.3 var(--font); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.w-outlook { margin: 0 12px 8px; }
+.w-outlook table { width: 100%; border-collapse: collapse; }
+.w-outlook th { text-align: left; font-size: 11px; font-weight: 600; color: var(--muted); padding: 0 6px 4px 0; }
+.w-outlook th.now { color: var(--ink); }
+.w-outlook th.now::after { content: " · now"; }
+.w-outlook td { padding: 4px 6px 4px 0; border-top: 1px solid var(--line); }
+.w-outlook td:first-child { font: 700 15px/1.2 var(--font-cond); white-space: nowrap; }
+.fit { display: inline-block; padding: 0 8px; border-radius: 5px; font-weight: 600; font-size: 13px; line-height: 1.5; }
+.fit-Good { color: var(--good); background: var(--good-bg); }
+.fit-Fair { color: var(--ok); background: var(--ok-bg); }
+.fit-Poor { color: var(--poor); background: var(--poor-bg); }
+
+.w-foot {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 10px;
+  padding: 7px 12px 8px; border-top: 1px solid var(--line);
+  font-size: 11px; color: var(--muted);
+}
+.w-foot a { color: var(--link); font-weight: 600; text-decoration: none; }
+.w-foot a:hover, .w-foot a:focus-visible { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
+/* Narrow spaces: smaller numbers so words like "Unsettled" fit */
+@media (max-width: 320px) {
+  .w-stats dd { font-size: 17px; }
+  .w-stats > div { padding: 6px 6px; }
+}
+
+/* Compact view: no band outlook */
+[data-view="compact"] .w-outlook { display: none; }

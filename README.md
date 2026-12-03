@@ -22,9 +22,19 @@ Works on phones, tablets and computers. Install it to your home screen and it wo
 | NVIS | Per-band wire lengths, heights, reflector length and balun spec for 80 / 60 / 40 m. |
 | Station | Your power, impedance and constants; install help; how to use; the spreadsheet download. |
 
-Settings, checklist progress and notes are saved on each device and never leave it. The app counts anonymous visits and which tabs are opened using [GoatCounter](https://www.goatcounter.com/) (no cookies, no personal data). To turn counting off, set `ANALYTICS_CODE = ""` in `data.js`.
+Settings, checklist progress and notes are saved on each device and never leave it. The app counts anonymous visits and which tabs are opened using [GoatCounter](https://www.goatcounter.com/) (no cookies, no personal data). Widget views are counted the same way, along with the address of the website showing the widget. To turn counting off, set `ANALYTICS_CODE = ""` in `data.js`.
 
 Propagation data: solar and geomagnetic numbers come from the [NOAA Space Weather Prediction Center](https://www.swpc.noaa.gov/); foF2 and MUF maps come from [prop.kc2g.com](https://prop.kc2g.com/), using ionosonde data from GIRO and INGV. The band outlook is a rule-of-thumb estimate (logic in `prop.js`).
+
+## Propagation widget for your website
+
+Show live HF conditions on any website. Open **[the widget page](https://dkill-max.github.io/hf-antenna-planner/embed.html)**, pick a layout and colors, and copy the code. Or paste this:
+
+```html
+<iframe src="https://dkill-max.github.io/hf-antenna-planner/widget.html" title="HF propagation by W4NEM" width="360" height="440" style="border:0;max-width:100%" loading="lazy"></iframe>
+```
+
+Options (add to the address): `?view=compact` hides the band outlook (use `height="290"`); `theme=light` or `theme=dark` fixes the colors (the default matches the visitor's device). Combine them with `&`, for example `widget.html?view=compact&theme=dark`. The widget updates itself every 15 minutes and uses the same NOAA data as the app's Prop tab. Please keep the credit line.
 
 ## Spreadsheet version
 
